@@ -1,9 +1,11 @@
 import random
+from xml.dom.minidom import ProcessingInstruction
 
 word_list = [ 'apple', 'banana', 'mango', 'orange', 'cherry' ]
 chances = 6
 
 def display_hint(hint):
+    print('HINT: ')
     print(' '.join(hint))
 
 def display_answer(answer):
@@ -13,6 +15,9 @@ def display_chances(wrong_guesses):
     print(f'Wrong guesses: {wrong_guesses}')
 
 def main():
+    print('----HANGMAN GAME----')
+    print('Guess limit: 6')
+    print()
     answer = random.choice(word_list)
     hint = ['_'] * len(answer)
     wrong_guesses = 0
